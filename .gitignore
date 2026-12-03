@@ -1,0 +1,27 @@
+# Local only: project memory, agent config, any .md but the README, skill output
+context/
+.claude/
+*.md
+!/README.md
+.impeccable/
+.superpowers/
+.interface-design/
+.playwright-cli/
+.design/
+docs/superpowers/
+
+# Dependencies and builds
+node_modules/
+dist/
+coverage/
+
+# Env (keep .env.example)
+.env*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log
