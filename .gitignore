@@ -19,7 +19,16 @@ coverage/
 .env*
 !.env.example
 
-# OS / editor
+# Logs, OS, editor
+logs
+dist-ssr
+*.local
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 .DS_Store
 Thumbs.db
 .vscode/*
