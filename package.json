@@ -11,7 +11,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "check": "npm run lint && npm run format:check && npm run test && npm run build"
+    "check": "npm run lint && npm run format:check && npm run test && npm run build",
+    "db:link": "node scripts/sb.mjs link",
+    "db:new": "node scripts/sb.mjs migration new",
+    "db:push": "node scripts/sb.mjs db push --remote --yes",
+    "db:types": "node scripts/sb.mjs gen types typescript --linked --schema public > src/types/database.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -24,6 +28,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
     "prettier": "^3.10.2",
+    "supabase": "^3.5.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
