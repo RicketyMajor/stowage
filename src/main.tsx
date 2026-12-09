@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import '@/ui/base.css'
+import '@/app/uiStore'
 import { AppLayout } from '@/app/AppLayout'
 import { modules } from '@/app/modules'
 
