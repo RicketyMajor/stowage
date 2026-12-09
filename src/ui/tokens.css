@@ -1,0 +1,151 @@
+@layer tokens {
+  :root {
+    /* Primitives: oklch of the Rack & Floor values (hex in comments). Components never use them. */
+    --p-white: oklch(1 0 0);
+    --p-concrete: oklch(0.94 0.005 95.1); /* #ECEBE7 */
+    --p-track: oklch(0.919 0.007 88.6); /* #E6E4DF */
+    --p-rule: oklch(0.879 0.008 91.5); /* #D9D7D1 */
+    --p-edge: oklch(0.596 0.011 267.3); /* #7C7F86 */
+    --p-ink-muted: oklch(0.46 0.01 264.5); /* #55585E */
+    --p-ink: oklch(0.209 0.004 264.5); /* #17181A */
+    --p-night-ground: oklch(0.191 0.004 264.5); /* #131416 */
+    --p-night-surface: oklch(0.23 0.007 258.4); /* #1B1D20 */
+    --p-night-raised: oklch(0.271 0.009 255.6); /* #24272B */
+    --p-night-rule: oklch(0.304 0.01 260.7); /* #2C2F34 */
+    --p-night-edge: oklch(0.554 0.014 259.8); /* #6E737B */
+    --p-night-ink-muted: oklch(0.724 0.011 261.8); /* #A2A6AD */
+    --p-blue-900: oklch(0.347 0.073 256.7); /* #1F3A5F upright */
+    --p-blue-800: oklch(0.405 0.079 255.3); /* #2A4A73 */
+    --p-blue-300: oklch(0.78 0.038 256); /* #A8B9D0 */
+    --p-blue-200: oklch(0.822 0.029 256.5); /* #B9C6D8 */
+    --p-blue-100: oklch(0.947 0.011 256.7); /* #E9EEF5 */
+    --p-orange-300: oklch(0.727 0.16 49.2); /* #F5843F */
+    --p-orange-400: oklch(0.682 0.185 44.3); /* #F26A1F beam, night */
+    --p-orange-450: oklch(0.643 0.18 43.9); /* #E25F14 */
+    --p-orange-500: oklch(0.644 0.192 41.7); /* #E8590C beam */
+    --p-orange-600: oklch(0.553 0.174 38.4); /* #C2410C action */
+    --p-orange-700: oklch(0.498 0.155 38.6); /* #A8380A */
+    --p-orange-800: oklch(0.444 0.137 38.7); /* #8F2F08 */
+    --p-yellow-400: oklch(0.833 0.17 90.6); /* #F2C200 floor */
+    --p-red-400: oklch(0.663 0.193 22.3); /* #F2555A */
+    --p-red-600: oklch(0.539 0.194 26.7); /* #C62828 */
+    --p-zone-1: oklch(0.578 0.137 144.2); /* #3E8E41 Pantry */
+    --p-zone-2: oklch(0.573 0.118 242.7); /* #2A7FB8 Beverages */
+    --p-zone-3: oklch(0.556 0.156 301.9); /* #8558BE Janitorial */
+    --p-zone-4: oklch(0.583 0.093 67.4); /* #A0703A Packaging */
+    --p-zone-5: oklch(0.627 0.105 205.6); /* #0E9AA7 Safety */
+    --p-zone-6: oklch(0.558 0.179 345.7); /* #B83C8A magenta */
+    --p-zone-7: oklch(0.61 0.121 116.7); /* #7F8C2B olive */
+    --p-zone-8: oklch(0.564 0.026 252.3); /* #6B7785 slate, the default */
+
+    /* Semantic: light-dark() follows color-scheme, which data-theme sets in base.css. */
+    --ground: light-dark(var(--p-concrete), var(--p-night-ground));
+    --surface: light-dark(var(--p-white), var(--p-night-surface));
+    --surface-raised: light-dark(var(--p-white), var(--p-night-raised));
+    --hover: light-dark(var(--p-track), var(--p-night-raised));
+    --selected: light-dark(var(--p-blue-100), var(--p-blue-900));
+    --ink: light-dark(var(--p-ink), var(--p-concrete));
+    --ink-muted: light-dark(var(--p-ink-muted), var(--p-night-ink-muted));
+    --rule: light-dark(var(--p-rule), var(--p-night-rule));
+    --track: light-dark(var(--p-track), var(--p-night-rule));
+    --edge: light-dark(var(--p-edge), var(--p-night-edge));
+    --sku-border: light-dark(var(--p-ink), var(--p-night-ink-muted));
+    --rail: var(--p-blue-900);
+    --rail-active: var(--p-blue-800);
+    --rail-ink: var(--p-blue-100);
+    --rail-ink-strong: var(--p-white);
+    --rail-ink-muted: var(--p-blue-200);
+    --rail-ink-faint: var(--p-blue-300);
+    --rail-focus-ring: var(--p-white);
+    --brand: light-dark(var(--p-orange-500), var(--p-orange-400));
+    --brand-shade: light-dark(var(--p-orange-600), var(--p-orange-500));
+    --action: light-dark(var(--p-orange-600), var(--p-orange-400));
+    --action-hover: light-dark(var(--p-orange-700), var(--p-orange-300));
+    --action-pressed: light-dark(var(--p-orange-800), var(--p-orange-450));
+    --on-action: light-dark(var(--p-white), var(--p-ink));
+    --need: var(--p-yellow-400);
+    --on-need: var(--p-ink);
+    --critical: light-dark(var(--p-red-600), var(--p-red-400));
+    --on-critical: light-dark(var(--p-white), var(--p-ink));
+    --positive: var(--p-zone-1);
+    --focus-ring: light-dark(var(--p-orange-600), var(--p-orange-400));
+    --zone-1: var(--p-zone-1);
+    --zone-2: var(--p-zone-2);
+    --zone-3: var(--p-zone-3);
+    --zone-4: var(--p-zone-4);
+    --zone-5: var(--p-zone-5);
+    --zone-6: var(--p-zone-6);
+    --zone-7: var(--p-zone-7);
+    --zone-8: var(--p-zone-8);
+    --backdrop: light-dark(oklch(0.209 0.004 264.5 / 0.4), oklch(0 0 0 / 0.6));
+    --shadow-overlay:
+      0 8px 24px light-dark(oklch(0 0 0 / 0.16), oklch(0 0 0 / 0.5)),
+      0 1px 2px light-dark(oklch(0 0 0 / 0.12), oklch(0 0 0 / 0.4));
+
+    /* Type */
+    --font-ui: 'Barlow', system-ui, sans-serif;
+    --font-label: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+    --text-xs: 11px;
+    --text-sm: 12px;
+    --text-md: 13px;
+    --text-base: 14px;
+    --text-lg: 16px;
+    --text-xl: 20px;
+    --text-display: 30px;
+    --leading-tight: 1;
+    --leading-ui: 1.4;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --tracking-label: 0.12em;
+    --tracking-code: 0.06em;
+    --tracking-wordmark: 0.12em;
+
+    /* Space (4px base, with half steps for dense rows) and sizes */
+    --space-0-5: 2px;
+    --space-1: 4px;
+    --space-1-5: 6px;
+    --space-2: 8px;
+    --space-2-5: 10px;
+    --space-3: 12px;
+    --space-3-5: 14px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --radius: 3px;
+    --row-height: 36px;
+    --control-height: 34px;
+    --control-height-sm: 28px;
+    --rail-width: 232px;
+    --lane-width: 6px;
+    --sku-underline: 3px;
+
+    /* Layers */
+    --z-rail: 10;
+    --z-overlay: 100;
+    --z-toast: 200;
+    --z-tooltip: 300;
+
+    /* Motion: enter/exit keyframes use fast/base/slow; spin and shimmer loop and are not shortened below. */
+    --duration-fast: 120ms;
+    --duration-base: 180ms;
+    --duration-slow: 240ms;
+    --duration-spin: 800ms;
+    --duration-shimmer: 1400ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 1ms;
+      --duration-base: 1ms;
+      --duration-slow: 1ms;
+    }
+  }
+}
