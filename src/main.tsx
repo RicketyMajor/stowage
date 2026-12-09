@@ -1,10 +1,25 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { createBrowserRouter, Navigate } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
 import '@/ui/base.css'
-import App from '@/App'
+import { AppLayout } from '@/app/AppLayout'
+import { modules } from '@/app/modules'
+
+// ponytail: placeholder pages until each module's phase; the landing page (phase 9) replaces the redirect.
+const router = createBrowserRouter([
+  { path: '/', element: <Navigate to="/app" replace /> },
+  {
+    path: '/app',
+    element: <AppLayout />,
+    children: modules.map(({ path, label }) =>
+      path ? { path, element: <h1>{label}</h1> } : { index: true, element: <h1>{label}</h1> },
+    ),
+  },
+])
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </StrictMode>,
 )
