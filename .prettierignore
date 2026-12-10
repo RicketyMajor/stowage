@@ -4,3 +4,4 @@ package-lock.json
 supabase/.temp
 src/types/database.ts
 supabase/config.jsonc
+storybook-static
