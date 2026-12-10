@@ -1,0 +1,20 @@
+@layer components {
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2-5);
+  }
+  .symbol {
+    inline-size: 1.75em;
+    block-size: 1.75em;
+    flex: none;
+  }
+  .top {
+    fill: var(--brand);
+  }
+  .wordmark {
+    font: var(--weight-bold) var(--text-xl) / var(--leading-tight) var(--font-label);
+    letter-spacing: var(--tracking-wordmark);
+    text-transform: uppercase;
+  }
+}

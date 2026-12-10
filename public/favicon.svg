@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .c { fill: #1F3A5F }
+    .o { fill: #E8590C }
+    @media (prefers-color-scheme: dark) {
+      .c { fill: #ECEBE7 }
+      .o { fill: #F26A1F }
+    }
+  </style>
+  <g class="c">
+    <rect x="1" y="22" width="8.5" height="8" />
+    <rect x="1" y="12" width="8.5" height="8" />
+    <rect x="11.75" y="22" width="8.5" height="8" />
+    <rect x="11.75" y="12" width="8.5" height="8" />
+    <rect x="22.5" y="22" width="8.5" height="8" />
+  </g>
+  <rect class="o" x="11.75" y="2" width="8.5" height="8" />
+</svg>
