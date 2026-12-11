@@ -1,0 +1,12 @@
+@layer components {
+  .kbd {
+    display: inline-block;
+    min-inline-size: 1.6em;
+    padding-inline: var(--space-1);
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+    font: var(--weight-semibold) var(--text-xs) / 1.45 var(--font-label);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+}
