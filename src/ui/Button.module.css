@@ -1,0 +1,90 @@
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    block-size: var(--control-height);
+    padding-inline: var(--space-3-5);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: var(--weight-medium) var(--text-md) / var(--leading-tight) var(--font-ui);
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    outline: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+
+    &[data-size='sm'] {
+      block-size: var(--control-height-sm);
+      padding-inline: var(--space-2-5);
+    }
+    &:has(> svg:only-child),
+    &:has(> .spinner:only-child) {
+      padding-inline: 0;
+      aspect-ratio: 1;
+    }
+    &[data-hovered] {
+      background: var(--hover);
+    }
+    &[data-pressed] {
+      background: var(--rule);
+    }
+    &[data-focus-visible] {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    &[data-disabled] {
+      opacity: 0.45;
+    }
+    &[data-pending] {
+      cursor: progress;
+    }
+
+    &[data-variant='primary'] {
+      border-color: var(--action);
+      background: var(--action);
+      color: var(--on-action);
+      &[data-hovered] {
+        border-color: var(--action-hover);
+        background: var(--action-hover);
+      }
+      &[data-pressed] {
+        border-color: var(--action-pressed);
+        background: var(--action-pressed);
+      }
+    }
+    &[data-variant='ghost'] {
+      border-color: transparent;
+      background: transparent;
+      color: inherit;
+      &[data-hovered] {
+        background: var(--hover);
+        color: var(--ink);
+      }
+      &[data-pressed] {
+        background: var(--rule);
+        color: var(--ink);
+      }
+    }
+  }
+
+  .spinner {
+    inline-size: 12px;
+    block-size: 12px;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: spin var(--duration-spin) linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+}
