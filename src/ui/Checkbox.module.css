@@ -1,0 +1,44 @@
+@layer components {
+  .field {
+    display: inline-flex;
+  }
+  .checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-md);
+    color: var(--ink);
+    outline: none;
+
+    &[data-disabled] {
+      opacity: 0.45;
+    }
+  }
+  .box {
+    display: grid;
+    place-items: center;
+    inline-size: 16px;
+    block-size: 16px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--on-action);
+    transition: background-color var(--duration-fast) var(--ease-out);
+
+    .checkbox[data-hovered] & {
+      border-color: var(--ink-muted);
+    }
+    .checkbox[data-selected] &,
+    .checkbox[data-indeterminate] & {
+      border-color: var(--action);
+      background: var(--action);
+    }
+    .checkbox[data-focus-visible] & {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .checkbox[data-invalid] & {
+      border-color: var(--critical);
+    }
+  }
+}
