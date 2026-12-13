@@ -1,0 +1,28 @@
+@layer components {
+  .badge {
+    display: inline-block;
+    padding: var(--space-0-5) var(--space-1-5);
+    border: 1px solid transparent;
+    font: var(--weight-semibold) var(--text-xs) / 1.2 var(--font-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+
+    &[data-variant='neutral'] {
+      background: var(--track);
+      color: var(--ink-muted);
+    }
+    &[data-variant='need'] {
+      background: var(--need);
+      color: var(--on-need);
+    }
+    &[data-variant='critical'] {
+      background: var(--critical);
+      color: var(--on-critical);
+    }
+    &[data-variant='outline'] {
+      border-color: currentColor;
+    }
+  }
+}
