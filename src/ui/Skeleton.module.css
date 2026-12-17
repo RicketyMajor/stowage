@@ -1,0 +1,30 @@
+@layer components {
+  .skeleton {
+    display: grid;
+  }
+  .row {
+    block-size: var(--row-height);
+    border-block-end: 1px solid var(--rule);
+    background: linear-gradient(90deg, var(--surface) 0 30%, var(--hover) 50%, var(--surface) 70%) 0
+      0 / 300% 100%;
+    animation: shimmer var(--duration-shimmer) linear infinite;
+
+    &:nth-child(3n + 2) {
+      animation-delay: calc(var(--duration-fast) * -1);
+    }
+  }
+
+  @keyframes shimmer {
+    to {
+      background-position: -150% 0;
+    }
+  }
+
+  /* The loop has its own duration, which tokens.css does not shorten: stop it instead of strobing. */
+  @media (prefers-reduced-motion: reduce) {
+    .row {
+      animation: none;
+      background: var(--hover);
+    }
+  }
+}
