@@ -27,6 +27,8 @@ export function Button({
       className={styles.button}
       data-variant={variant}
       data-size={size}
+      // Set here, not with :has(> svg:only-child) in CSS: :only-child ignores a bare text label.
+      data-icon-only={(children == null && !shortcut) || undefined}
     >
       {isPending ? <span className={styles.spinner} aria-hidden="true" /> : icon}
       {children}

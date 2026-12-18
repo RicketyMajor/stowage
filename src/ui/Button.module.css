@@ -23,8 +23,7 @@
       block-size: var(--control-height-sm);
       padding-inline: var(--space-2-5);
     }
-    &:has(> svg:only-child),
-    &:has(> .spinner:only-child) {
+    &[data-icon-only] {
       padding-inline: 0;
       aspect-ratio: 1;
     }
