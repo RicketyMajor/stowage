@@ -1,0 +1,117 @@
+@layer components {
+  .shell {
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
+    min-block-size: 100dvh;
+  }
+  .topbar {
+    display: none;
+  }
+  .rail,
+  .drawerContent {
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--space-4) 0;
+    background: var(--rail);
+    color: var(--rail-ink);
+  }
+  .rail {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    z-index: var(--z-rail);
+  }
+  .logo {
+    padding: 0 var(--space-5) var(--space-4);
+    border-block-end: 1px solid var(--rail-active);
+    color: var(--rail-ink-strong);
+  }
+  .nav ol {
+    margin-block-start: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+  .link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    block-size: 38px;
+    padding-inline: var(--space-5);
+    border-inline-start: 4px solid transparent;
+    color: var(--rail-ink);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    outline: none;
+
+    &:hover {
+      background: var(--rail-active);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--rail-focus-ring);
+      outline-offset: -2px;
+    }
+    &[aria-current='page'] {
+      border-inline-start-color: var(--brand);
+      background: var(--rail-active);
+      color: var(--rail-ink-strong);
+    }
+  }
+  .number {
+    inline-size: 22px;
+    font: var(--weight-semibold) var(--text-xs) / var(--leading-tight) var(--font-label);
+    letter-spacing: var(--tracking-label);
+    color: var(--rail-ink-faint);
+    .link[aria-current='page'] & {
+      color: var(--rail-ink-strong);
+    }
+  }
+  .foot {
+    margin-block-start: auto;
+    padding: var(--space-3-5) var(--space-5);
+    border-block-start: 1px solid var(--rail-active);
+    &:empty {
+      display: none;
+    }
+  }
+  .main {
+    min-inline-size: 0;
+    padding: var(--space-5) var(--space-7) var(--space-8);
+  }
+  .drawerOverlay {
+    z-index: var(--z-overlay);
+  }
+  .backdrop {
+    background: var(--backdrop);
+  }
+  .drawer {
+    inline-size: min(var(--rail-width), 85dvw);
+    block-size: 100dvh;
+  }
+  .drawerContent {
+    block-size: 100%;
+  }
+
+  @media (width < 48rem) {
+    .shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+    .rail {
+      display: none;
+    }
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: var(--z-rail);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      background: var(--rail);
+      color: var(--rail-ink-strong);
+    }
+    .main {
+      padding: var(--space-4);
+    }
+  }
+}

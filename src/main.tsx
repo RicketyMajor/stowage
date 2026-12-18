@@ -6,6 +6,7 @@ import '@/ui/base.css'
 import '@/app/uiStore'
 import { AppLayout } from '@/app/AppLayout'
 import { modules } from '@/app/modules'
+import { Placeholder } from '@/app/Placeholder'
 
 // ponytail: placeholder pages until each module's phase; the landing page (phase 9) replaces the redirect.
 const router = createBrowserRouter([
@@ -14,7 +15,9 @@ const router = createBrowserRouter([
     path: '/app',
     element: <AppLayout />,
     children: modules.map(({ path, label }) =>
-      path ? { path, element: <h1>{label}</h1> } : { index: true, element: <h1>{label}</h1> },
+      path
+        ? { path, element: <Placeholder label={label} /> }
+        : { index: true, element: <Placeholder label={label} /> },
     ),
   },
 ])
