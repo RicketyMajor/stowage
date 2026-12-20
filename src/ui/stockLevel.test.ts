@@ -17,8 +17,20 @@ describe('stockLevel', () => {
     expect(stockLevel(0, 15).fill).toBe(0)
   })
 
-  it('handles a zero minimum', () => {
-    expect(stockLevel(5, 0)).toEqual({ level: 'ok', fill: 1 })
-    expect(stockLevel(0, 0)).toEqual({ level: 'out', fill: 0 })
+  it('compares fractional quantities (kg, l) without rounding', () => {
+    expect(stockLevel(29.5, 30).level).toBe('below')
+    expect(stockLevel(0.25, 0.5).fill).toBe(0.25)
+  })
+
+  // need follows the database's low-stock rule (stock < min_stock), so the row lane and the "need restock" count agree.
+  it('needs restocking only below a positive minimum', () => {
+    expect(stockLevel(0, 15).need).toBe(true)
+    expect(stockLevel(9, 30).need).toBe(true)
+    expect(stockLevel(30, 30).need).toBe(false)
+  })
+
+  it('handles a zero minimum: out of stock is shown, but no restock is asked', () => {
+    expect(stockLevel(5, 0)).toEqual({ level: 'ok', fill: 1, need: false })
+    expect(stockLevel(0, 0)).toEqual({ level: 'out', fill: 0, need: false })
   })
 })

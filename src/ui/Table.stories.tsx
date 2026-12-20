@@ -74,9 +74,9 @@ function ProductsTable({ onRowAction }: { onRowAction: (key: Key) => void }) {
         </TableHeader>
         <TableBody items={rows}>
           {(p) => {
-            const { level } = stockLevel(p.stock, p.min)
+            const { level, need } = stockLevel(p.stock, p.min)
             return (
-              <Row id={p.id} need={level !== 'ok'}>
+              <Row id={p.id} need={need}>
                 <Cell>
                   <span
                     style={{
