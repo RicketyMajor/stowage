@@ -15,7 +15,8 @@ export const toasts = new ToastQueue<ToastContent>({
       'startViewTransition' in document &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      document.startViewTransition(() => flushSync(update))
+      // A transition that is skipped or interrupted rejects `ready`; the update still runs.
+      document.startViewTransition(() => flushSync(update)).ready.catch(() => {})
     } else {
       update()
     }
