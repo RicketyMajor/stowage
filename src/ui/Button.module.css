@@ -23,6 +23,9 @@
       block-size: var(--control-height-sm);
       padding-inline: var(--space-2-5);
     }
+    & > svg {
+      flex: none;
+    }
     &[data-icon-only] {
       padding-inline: 0;
       aspect-ratio: 1;
