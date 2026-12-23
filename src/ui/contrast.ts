@@ -42,14 +42,18 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: '--ink-muted', bg: '--surface', min: 4.5 },
   { fg: '--ink-muted', bg: '--ground', min: 4.5 },
   { fg: '--ink-muted', bg: '--track', min: 4.5 },
+  { fg: '--ink-muted', bg: '--hover', min: 4.5 },
   { fg: '--on-action', bg: '--action', min: 4.5 },
   { fg: '--on-action', bg: '--action-hover', min: 4.5 },
   { fg: '--on-action', bg: '--action-pressed', min: 4.5 },
   { fg: '--on-need', bg: '--need', min: 4.5 },
   { fg: '--on-critical', bg: '--critical', min: 4.5 },
   { fg: '--critical', bg: '--surface', min: 4.5 },
+  { fg: '--critical', bg: '--hover', min: 4.5 },
   { fg: '--rail-ink', bg: '--rail', min: 4.5 },
+  { fg: '--rail-ink', bg: '--rail-active', min: 4.5 },
   { fg: '--rail-ink-muted', bg: '--rail', min: 4.5 },
+  { fg: '--rail-ink-muted', bg: '--rail-active', min: 4.5 },
   { fg: '--rail-ink-faint', bg: '--rail', min: 4.5 },
   { fg: '--rail-ink-faint', bg: '--rail-active', min: 4.5 },
   { fg: '--rail-ink-strong', bg: '--rail-active', min: 4.5 },
@@ -59,5 +63,8 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: '--focus-ring', bg: '--ground', min: 3 },
   { fg: '--rail-focus-ring', bg: '--rail', min: 3 },
   { fg: '--positive', bg: '--surface', min: 3 },
-  ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ fg: `--zone-${n}`, bg: '--surface', min: 3 as const })),
+  // Zone swatches sit on the table surface and on the ground (filters, chips).
+  ...[1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) =>
+    (['--surface', '--ground'] as const).map((bg) => ({ fg: `--zone-${n}`, bg, min: 3 as const })),
+  ),
 ]

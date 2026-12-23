@@ -27,13 +27,13 @@
     --p-orange-700: oklch(0.498 0.155 38.6); /* #A8380A */
     --p-orange-800: oklch(0.444 0.137 38.7); /* #8F2F08 */
     --p-yellow-400: oklch(0.833 0.17 90.6); /* #F2C200 floor */
-    --p-red-400: oklch(0.663 0.193 22.3); /* #F2555A */
-    --p-red-600: oklch(0.539 0.194 26.7); /* #C62828 */
+    --p-red-400: oklch(0.675 0.193 22.3); /* #F7595E */
+    --p-red-600: oklch(0.525 0.194 26.7); /* #C12224 */
     --p-zone-1: oklch(0.578 0.137 144.2); /* #3E8E41 Pantry */
     --p-zone-2: oklch(0.573 0.118 242.7); /* #2A7FB8 Beverages */
     --p-zone-3: oklch(0.556 0.156 301.9); /* #8558BE Janitorial */
     --p-zone-4: oklch(0.583 0.093 67.4); /* #A0703A Packaging */
-    --p-zone-5: oklch(0.627 0.105 205.6); /* #0E9AA7 Safety */
+    --p-zone-5: oklch(0.605 0.105 205.6); /* #0093A0 Safety */
     --p-zone-6: oklch(0.558 0.179 345.7); /* #B83C8A magenta */
     --p-zone-7: oklch(0.61 0.121 116.7); /* #7F8C2B olive */
     --p-zone-8: oklch(0.564 0.026 252.3); /* #6B7785 slate, the default */
