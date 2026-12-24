@@ -1,4 +1,12 @@
 @layer components {
+  /* One grid column as wide as the widest child: the band stretches to the table's width and both scroll together. */
+  .frame {
+    /* Positioned, so absolute descendants (.sr-only labels, ramp fills) are clipped here, not by the page. */
+    position: relative;
+    display: grid;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
   .table {
     inline-size: 100%;
     border-collapse: collapse;
@@ -134,6 +142,7 @@
     font: var(--weight-semibold) var(--text-sm) / var(--leading-tight) var(--font-label);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .aisleMuted {
     color: var(--rail-ink-muted);

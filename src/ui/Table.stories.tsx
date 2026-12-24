@@ -16,6 +16,7 @@ import {
   StockRamp,
   Table,
   TableBody,
+  TableFrame,
   TableHeader,
   ZoneSwatch,
 } from './Table'
@@ -38,7 +39,7 @@ function ProductsTable({ onRowAction }: { onRowAction: (key: Key) => void }) {
     return sort.direction === 'descending' ? sorted.reverse() : sorted
   }, [sort])
   return (
-    <div>
+    <TableFrame>
       <AisleBand
         from={rows[0]!.name}
         to={rows.at(-1)!.name}
@@ -117,7 +118,7 @@ function ProductsTable({ onRowAction }: { onRowAction: (key: Key) => void }) {
           }}
         </TableBody>
       </Table>
-    </div>
+    </TableFrame>
   )
 }
 

@@ -19,6 +19,7 @@ import {
   StockRamp,
   Table,
   TableBody,
+  TableFrame,
   TableHeader,
   ZoneSwatch,
 } from '@/ui/Table'
@@ -107,65 +108,67 @@ function ProductsScreen() {
           <Button icon={<IconBarcode size={16} aria-hidden />}>Scan barcode</Button>
         </span>
       </div>
-      <AisleBand from="Black tea" to="Sunflower oil" summary="Rows 1–14 of 42 · sorted by name" />
-      <Table aria-label="Products" onRowAction={() => {}}>
-        <TableHeader>
-          <Column isRowHeader>Product</Column>
-          <Column>SKU</Column>
-          <Column align="end">In stock</Column>
-          <Column align="end">Min</Column>
-          <Column>Unit</Column>
-          <Column align="end">Avg cost</Column>
-          <Column align="end">Value</Column>
-          <Column>
-            <span className="sr-only">Actions</span>
-          </Column>
-        </TableHeader>
-        <TableBody items={sampleProducts}>
-          {(p) => {
-            const { level, need } = stockLevel(p.stock, p.min)
-            return (
-              <Row id={p.id} need={need}>
-                <Cell>
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 'var(--space-1-5)',
-                    }}
-                  >
-                    <ZoneSwatch zone={p.zone} />
-                    {p.name}
-                    <span style={{ color: 'var(--ink-muted)', fontSize: 'var(--text-sm)' }}>
-                      {p.category}
+      <TableFrame>
+        <AisleBand from="Black tea" to="Sunflower oil" summary="Rows 1–14 of 42 · sorted by name" />
+        <Table aria-label="Products" onRowAction={() => {}}>
+          <TableHeader>
+            <Column isRowHeader>Product</Column>
+            <Column>SKU</Column>
+            <Column align="end">In stock</Column>
+            <Column align="end">Min</Column>
+            <Column>Unit</Column>
+            <Column align="end">Avg cost</Column>
+            <Column align="end">Value</Column>
+            <Column>
+              <span className="sr-only">Actions</span>
+            </Column>
+          </TableHeader>
+          <TableBody items={sampleProducts}>
+            {(p) => {
+              const { level, need } = stockLevel(p.stock, p.min)
+              return (
+                <Row id={p.id} need={need}>
+                  <Cell>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 'var(--space-1-5)',
+                      }}
+                    >
+                      <ZoneSwatch zone={p.zone} />
+                      {p.name}
+                      <span style={{ color: 'var(--ink-muted)', fontSize: 'var(--text-sm)' }}>
+                        {p.category}
+                      </span>
+                      {level === 'below' && <Badge variant="need">Below min</Badge>}
+                      {level === 'out' && <Badge variant="critical">Out of stock</Badge>}
                     </span>
-                    {level === 'below' && <Badge variant="need">Below min</Badge>}
-                    {level === 'out' && <Badge variant="critical">Out of stock</Badge>}
-                  </span>
-                </Cell>
-                <Cell>
-                  <SkuLabel>{p.sku}</SkuLabel>
-                </Cell>
-                <Cell align="end">
-                  <StockRamp stock={p.stock} min={p.min} />
-                </Cell>
-                <Cell align="end">{p.min}</Cell>
-                <Cell>{p.unit}</Cell>
-                <Cell align="end">{clp.format(p.avgCost)}</Cell>
-                <Cell align="end">{clp.format(p.stock * p.avgCost)}</Cell>
-                <Cell>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    aria-label={`Actions for ${p.name}`}
-                    icon={<IconDots size={16} aria-hidden />}
-                  />
-                </Cell>
-              </Row>
-            )
-          }}
-        </TableBody>
-      </Table>
+                  </Cell>
+                  <Cell>
+                    <SkuLabel>{p.sku}</SkuLabel>
+                  </Cell>
+                  <Cell align="end">
+                    <StockRamp stock={p.stock} min={p.min} />
+                  </Cell>
+                  <Cell align="end">{p.min}</Cell>
+                  <Cell>{p.unit}</Cell>
+                  <Cell align="end">{clp.format(p.avgCost)}</Cell>
+                  <Cell align="end">{clp.format(p.stock * p.avgCost)}</Cell>
+                  <Cell>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      aria-label={`Actions for ${p.name}`}
+                      icon={<IconDots size={16} aria-hidden />}
+                    />
+                  </Cell>
+                </Row>
+              )
+            }}
+          </TableBody>
+        </Table>
+      </TableFrame>
     </>
   )
 }

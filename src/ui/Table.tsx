@@ -83,6 +83,12 @@ export function StockRamp({ stock, min }: { stock: number; min: number }) {
   )
 }
 
+// Holds the aisle band and the table. On narrow screens they scroll sideways together inside it, the band as wide as
+// the rows, instead of the whole page scrolling. ponytail: the stacked mobile list comes with real data (phase 3).
+export function TableFrame({ children }: { children: ReactNode }) {
+  return <div className={styles.frame}>{children}</div>
+}
+
 // The aisle sign over the table: first and last product in view, like the guide words of a dictionary.
 // ponytail: names the page's first and last rows; following the scroll position comes with real data (phase 3).
 export function AisleBand({ from, to, summary }: { from: string; to: string; summary: string }) {
