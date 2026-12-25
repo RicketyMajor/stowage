@@ -2,8 +2,16 @@
   .overlay {
     z-index: var(--z-overlay);
   }
+  /* The panel's first pixels show at ~230 ms of its ~620 ms slide; the dim fades in over that span, not at once. */
   .backdrop {
     background: var(--backdrop);
+
+    &[data-entering] {
+      animation: fade var(--duration-slow) var(--ease-out);
+    }
+    &[data-exiting] {
+      animation: fade var(--duration-fast) var(--ease-in) reverse;
+    }
   }
   .sheet {
     inline-size: min(26rem, 100dvw);
@@ -33,5 +41,11 @@
     gap: var(--space-4);
     padding: var(--space-5);
     overflow: auto;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
   }
 }
