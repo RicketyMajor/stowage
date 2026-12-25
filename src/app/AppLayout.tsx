@@ -47,6 +47,9 @@ export function AppLayout({ foot = null }: { foot?: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
   return (
     <div className={styles.shell}>
+      <a href="#main" className={styles.skip}>
+        Skip to content
+      </a>
       <header className={styles.topbar}>
         <Button
           variant="ghost"
@@ -72,7 +75,7 @@ export function AppLayout({ foot = null }: { foot?: ReactNode }) {
           </SheetContent>
         </Sheet>
       </SheetOverlay>
-      <main className={styles.main}>
+      <main id="main" className={styles.main}>
         <Outlet />
       </main>
     </div>

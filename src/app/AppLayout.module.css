@@ -7,6 +7,28 @@
   .topbar {
     display: none;
   }
+  /* First tab stop: jumps past the rail. Hidden until it has keyboard focus. */
+  .skip {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: var(--z-overlay);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+
+    &:not(:focus) {
+      clip-path: inset(50%);
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
   .rail,
   .drawerContent {
     display: flex;
