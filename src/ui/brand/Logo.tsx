@@ -9,6 +9,7 @@ export function Logo({ variant = 'full', className }: LogoProps) {
       className={[styles.logo, className].filter(Boolean).join(' ')}
       role="img"
       aria-label="Stowage"
+      translate="no"
     >
       <svg className={styles.symbol} viewBox="0 0 32 32" aria-hidden="true">
         <g fill="currentColor">

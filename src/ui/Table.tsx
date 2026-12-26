@@ -68,7 +68,11 @@ export function ZoneSwatch({ zone }: { zone: number }) {
 
 // Every SKU reads as a rack label: condensed code in a box with a beam-orange underline.
 export function SkuLabel({ children }: { children: string }) {
-  return <span className={styles.sku}>{children}</span>
+  return (
+    <span className={styles.sku} translate="no">
+      {children}
+    </span>
+  )
 }
 
 export function StockRamp({ stock, min }: { stock: number; min: number }) {
