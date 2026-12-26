@@ -72,6 +72,8 @@
     accent-color: var(--action);
     caret-color: var(--action);
     scrollbar-color: var(--edge) transparent;
+    /* No double-tap zoom delay on the warehouse floor's phones; pinch zoom stays. */
+    touch-action: manipulation;
   }
   ::selection {
     background: var(--selected);

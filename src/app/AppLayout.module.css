@@ -122,6 +122,10 @@
   }
 
   @media (width < 48rem) {
+    /* Anchors and focused fields scroll clear of the 50px sticky top bar. */
+    :global(html) {
+      scroll-padding-block-start: calc(var(--space-12) + var(--space-2));
+    }
     .shell {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto 1fr;
