@@ -19,7 +19,11 @@ export const Disabled: Story = { args: { isDisabled: true, defaultValue: 'Archiv
 export const Search: Story = {
   render: () => (
     <div style={{ inlineSize: '23.75rem' }}>
-      <SearchField label="Search products" placeholder="Search name, SKU or barcode" shortcut="/" />
+      <SearchField
+        label="Search products"
+        placeholder="Search name, SKU or barcode…"
+        shortcut="/"
+      />
     </div>
   ),
 }

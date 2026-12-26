@@ -62,21 +62,26 @@ function Header({ empty }: { empty: boolean }) {
               fontSize: 'var(--text-md)',
             }}
           >
-            <b style={{ color: 'var(--ink)' }}>42</b> products ·{' '}
-            <Badge variant="need">3 need restock</Badge> · inventory value{' '}
-            <b style={{ color: 'var(--ink)' }}>{clp.format(31_406_900)}</b>
+            <span style={{ whiteSpace: 'nowrap' }}>
+              <b style={{ color: 'var(--ink)' }}>42</b> products
+            </span>{' '}
+            · <Badge variant="need">3 need restock</Badge> ·{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>
+              inventory value <b style={{ color: 'var(--ink)' }}>{clp.format(31_406_900)}</b>
+            </span>
           </p>
         )}
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
-        <Button icon={<IconUpload size={16} aria-hidden />}>Import CSV</Button>
-        <Button icon={<IconDownload size={16} aria-hidden />} isDisabled={empty}>
-          Export
-        </Button>
-        <Button variant="primary" icon={<IconPlus size={16} aria-hidden />} shortcut="N">
-          New product
-        </Button>
-      </div>
+      {/* An empty catalog keeps its one set of actions in the empty state below. */}
+      {!empty && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+          <Button icon={<IconUpload size={16} aria-hidden />}>Import CSV</Button>
+          <Button icon={<IconDownload size={16} aria-hidden />}>Export</Button>
+          <Button variant="primary" icon={<IconPlus size={16} aria-hidden />} shortcut="N">
+            New product
+          </Button>
+        </div>
+      )}
     </div>
   )
 }
@@ -90,23 +95,27 @@ function ProductsScreen() {
         style={{
           display: 'flex',
           alignItems: 'center',
+          justifyContent: 'space-between',
           gap: 'var(--space-2)',
           marginBlockEnd: 'var(--space-2-5)',
           flexWrap: 'wrap',
         }}
       >
-        <div style={{ flex: '0 1 23.75rem' }}>
-          <SearchField
-            label="Search products"
-            placeholder="Search name, SKU or barcode"
-            shortcut="/"
-          />
+        {/* space-between: Scan barcode sits at the far end, and starts its own line when the toolbar wraps. */}
+        <div
+          style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}
+        >
+          <div style={{ flex: '0 1 23.75rem' }}>
+            <SearchField
+              label="Search products"
+              placeholder="Search name, SKU or barcode…"
+              shortcut="/"
+            />
+          </div>
+          <Select label="Category" inline items={categories} defaultValue="all" />
+          <Segmented label="Status" options={statuses} value={status} onChange={setStatus} />
         </div>
-        <Select label="Category" inline items={categories} defaultValue="all" />
-        <Segmented label="Status" options={statuses} value={status} onChange={setStatus} />
-        <span style={{ marginInlineStart: 'auto' }}>
-          <Button icon={<IconBarcode size={16} aria-hidden />}>Scan barcode</Button>
-        </span>
+        <Button icon={<IconBarcode size={16} aria-hidden />}>Scan barcode</Button>
       </div>
       <TableFrame>
         <AisleBand from="Black tea" to="Sunflower oil" summary="Rows 1–14 of 42 · sorted by name" />
