@@ -68,6 +68,14 @@
   :root {
     color-scheme: light dark;
     font-family: var(--font-ui);
+    /* Browser-drawn surfaces follow the palette: native checks, the text caret, scrollbars. */
+    accent-color: var(--action);
+    caret-color: var(--action);
+    scrollbar-color: var(--edge) transparent;
+  }
+  ::selection {
+    background: var(--selected);
+    color: var(--ink);
   }
   :root[data-theme='light'] {
     color-scheme: light;
