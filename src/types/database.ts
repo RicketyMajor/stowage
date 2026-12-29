@@ -9,13 +9,101 @@ export type Database = {
   }
   "public": {
           Tables: {
-            [_ in never]: never
+            "companies": {
+                  Row: {
+                    "created_at": string,"currency": string,"id": string,"is_demo": boolean,"locale": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"currency": string,"id"?: string,"is_demo"?: boolean,"locale": string,"name": string
+                  }
+                  Update: {
+                    "created_at"?: string,"currency"?: string,"id"?: string,"is_demo"?: boolean,"locale"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"member_permissions": {
+                  Row: {
+                    "module": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "module": string,"user_id": string
+                  }
+                  Update: {
+                    "module"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "member_permissions_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"memberships": {
+                  Row: {
+                    "company_id": string,"created_at": string,"role": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"role": string,"user_id": string
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"role"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "memberships_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
+                  Row: {
+                    "created_at": string,"email": string,"full_name": string,"id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email": string,"full_name": string,"id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string,"full_name"?: string,"id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "create_company":
+{ Args: { "p_currency": string,"p_full_name": string,"p_locale": string,"p_name": string }; Returns: {
+              "created_at": string,
+"currency": string,
+"id": string,
+"is_demo": boolean,
+"locale": string,
+"name": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "companies"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"delete_account":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"delete_company":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           }
           }
           Enums: {
             [_ in never]: never
