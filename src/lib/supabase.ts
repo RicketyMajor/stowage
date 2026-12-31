@@ -4,4 +4,7 @@ import { parseEnv } from './env'
 
 const env = parseEnv(import.meta.env)
 
-export const supabase = createClient<Database>(env.supabaseUrl, env.supabasePublishableKey)
+// PKCE: OAuth returns a one-time ?code= the client exchanges on load; email links use token_hash.
+export const supabase = createClient<Database>(env.supabaseUrl, env.supabasePublishableKey, {
+  auth: { flowType: 'pkce' },
+})
