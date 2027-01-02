@@ -1,0 +1,37 @@
+@layer components {
+  .combobox {
+    display: grid;
+    gap: var(--space-1-5);
+  }
+  /* Input and button share one grid cell, so the button sits inside the field's end. */
+  .group {
+    display: grid;
+    align-items: center;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+    & > input {
+      padding-inline-end: var(--control-height);
+    }
+  }
+  .button {
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    inline-size: var(--control-height);
+    block-size: var(--control-height);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-muted);
+    outline: none;
+
+    &[data-hovered] {
+      color: var(--ink);
+    }
+    &[data-disabled] {
+      opacity: 0.45;
+    }
+  }
+}
